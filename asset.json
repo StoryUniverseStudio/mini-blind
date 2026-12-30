@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "mini-blind",
+  "title": "Mini blind",
+  "description": "One adjustable mini blind for Blender, with thin curved slats that tilt, lower and stack.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/mini-blind",
+  "tags": [
+    "blind",
+    "house",
+    "modern",
+    "office",
+    "slats",
+    "window"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
