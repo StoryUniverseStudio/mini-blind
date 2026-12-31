@@ -1,23 +1,84 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "mini-blind",
   "title": "Mini blind",
   "description": "One adjustable mini blind for Blender, with thin curved slats that tilt, lower and stack.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/mini-blind",
-  "tags": [
-    "blind",
-    "house",
-    "modern",
-    "office",
-    "slats",
-    "window"
-  ],
+  "tags": ["blind", "house", "modern", "office", "slats", "window"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "blind-1400", "name": "Blind 1400", "offer": {"kind": "node_group", "name": "Mini blind"}, "settings": {"Seed": 1}},
+    {
+      "id": "blind-1400-half-raised",
+      "name": "Blind 1400 half raised",
+      "offer": {"kind": "node_group", "name": "Mini blind"},
+      "settings": {"Seed": 2, "Lowered": 0.5, "Tilt": 0.0}
+    },
+    {
+      "id": "blind-1400-closed",
+      "name": "Blind 1400 closed",
+      "offer": {"kind": "node_group", "name": "Mini blind"},
+      "settings": {"Seed": 3, "Tilt": 1.2}
+    }
+  ],
+  "movement": [
+    {"offer": {"kind": "node_group", "name": "Mini blind"}, "setting": "Lowered", "kind": "shape", "about": "The slats gather at the top"},
+    {
+      "offer": {"kind": "node_group", "name": "Mini blind"},
+      "setting": "Tilt",
+      "kind": "shape",
+      "about": "Every slat turns round its own middle"
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Mini blind",
+        "kind": "node_group",
+        "file": "Mini blind.blend",
+        "settings": [
+          {"name": "Width", "type": "number", "unit": "m", "default": 1.4, "min": 0.2, "max": 4.0},
+          {"name": "Height", "type": "number", "unit": "m", "default": 1.2, "min": 0.2, "max": 4.0, "description": "All the way down"},
+          {"name": "Lowered", "type": "number", "unit": "factor", "default": 1.0, "min": 0.0, "max": 1.0},
+          {
+            "name": "Tilt",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.5,
+            "min": -1.35,
+            "max": 1.35,
+            "description": "0 is level, and lets in the most light"
+          },
+          {"name": "Slat width", "type": "number", "unit": "m", "default": 0.025, "min": 0.01, "max": 0.1},
+          {"name": "Slat spacing", "type": "number", "unit": "m", "default": 0.0205, "min": 0.008, "max": 0.1},
+          {
+            "name": "Bent slats",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.25,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Kinks from years of use"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Slats", "Rails", "Cords"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Mini blind", "kind": "object", "file": "Mini blind.blend"}
+    ]
   }
 }
